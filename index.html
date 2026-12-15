@@ -41,9 +41,9 @@
     </div>
 
     <div class="hire-popup" id="hirePopup">
-      <button class="hire-close" id="hireClose">×</button>
+      <button class="hire-close" id="hireClose" type="button" aria-label="إغلاق التنبيه">×</button>
 
-      <span>HEY 👀</span>
+      <span>HELLO</span>
 
       <strong data-ar="سمعت عندكم شاغر؟" data-en="Heard you have an opening?">
         سمعت عندكم شاغر؟
@@ -58,11 +58,11 @@
       <a href="#home" class="logo"> M<span>.</span>A </a>
 
       <div class="header-right">
-        <button id="languageBtn" class="round-btn">EN</button>
+        <button id="languageBtn" class="round-btn" type="button" aria-label="Switch language">EN</button>
 
-        <button id="themeBtn" class="round-btn">◐</button>
+        <button id="themeBtn" class="round-btn" type="button" aria-label="Toggle color theme" aria-pressed="false">◐</button>
 
-        <button id="menuBtn" class="menu-toggle">
+        <button id="menuBtn" class="menu-toggle" type="button" aria-label="فتح القائمة" aria-controls="menuOverlay" aria-expanded="false">
           <span></span>
           <span></span>
           <span></span>
@@ -72,14 +72,14 @@
 
     <!-- MENU -->
 
-    <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
       <div class="menu-background"></div>
 
       <div class="menu-content">
         <div class="menu-header">
           <span data-ar="" data-en="NAVIGATION"> </span>
 
-          <button id="closeMenu">×</button>
+          <button id="closeMenu" type="button" aria-label="إغلاق القائمة">×</button>
         </div>
 
         <nav>
@@ -160,7 +160,7 @@
               أحب آخذ الفكرة من ورقة، وأحوّلها لموقع يشتغل ويشد الانتباه.
             </p>
 
-            <a href="#work" class="circle-arrow">
+            <a href="#work" class="circle-arrow" aria-label="الانتقال إلى الأعمال">
               <span>↘</span>
             </a>
           </div>
@@ -257,14 +257,12 @@
         <article class="project project-one">
           <div class="project-number">01</div>
 
-          <div
+          <a
             class="project-card"
-            onclick="
-              window.open(
-                'https://mramaalali-hue.github.io/ATHER-PERFUMES/',
-                '_blank',
-              )
-            "
+            href="https://mramaalali-hue.github.io/ATHER-PERFUMES/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="مشاهدة مشروع أثير للعطور في نافذة جديدة"
           >
             <div class="project-glow"></div>
 
@@ -289,7 +287,7 @@
                 <div class="athir-circle">A</div>
               </div>
             </div>
-          </div>
+          </a>
 
           <div class="project-info">
             <div>
@@ -370,24 +368,6 @@
 
       <section class="marquee-section">
         <div class="marquee">
-          <span>WEB DEVELOPMENT</span>
-          <i>✦</i>
-
-          <span>SOFTWARE ENGINEERING</span>
-          <i>✦</i>
-
-          <span>UI / UX</span>
-          <i>✦</i>
-
-          <span>WEB DEVELOPMENT</span>
-          <i>✦</i>
-        </div>
-      </section>
-
-      <!-- MARQUEE -->
-
-      <section class="marquee-section">
-        <div class="marquee">
           <div class="marquee-group">
             <span>WEB DEVELOPMENT</span>
             <i>✦</i>
@@ -426,7 +406,7 @@
           <h2>
             <span data-ar="مهاراتي" data-en="My"> مهاراتي </span>
 
-            <em data-ar="مهاراتي" data-en="skills."> مهاراتي </em>
+            <em data-ar="" data-en="skills."></em>
           </h2>
 
           <div class="skill-items">

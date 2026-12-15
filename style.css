@@ -577,7 +577,7 @@ html[dir="ltr"] .menu-content nav a:hover {
    DARK MODE
 ===================================================== */
 
-[data-theme="dark"] .menu-content {
+body.dark .menu-content {
   background: rgba(20, 22, 18, 0.28);
 
   border-color: rgba(255, 255, 255, 0.1);
@@ -585,13 +585,13 @@ html[dir="ltr"] .menu-content nav a:hover {
   color: #fff;
 }
 
-[data-theme="dark"] .menu-content nav a {
+body.dark .menu-content nav a {
   color: #fff;
 
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-[data-theme="dark"] .menu-header button {
+body.dark .menu-header button {
   color: #fff;
 
   background: rgba(255, 255, 255, 0.08);
@@ -599,7 +599,7 @@ html[dir="ltr"] .menu-content nav a:hover {
   border-color: rgba(255, 255, 255, 0.12);
 }
 
-[data-theme="dark"] .menu-content nav b {
+body.dark .menu-content nav b {
   color: #aaa;
 }
 
@@ -1711,11 +1711,11 @@ html[dir="rtl"] .hero-title {
    DARK MODE
 ===================================================== */
 
-[data-theme="dark"] .contact {
+body.dark .contact {
   background: #151a13;
 }
 
-[data-theme="dark"] .contact-shape {
+body.dark .contact-shape {
   opacity: 0.55;
 }
 
@@ -2041,4 +2041,681 @@ footer {
 
 .hire-close:hover {
   opacity: 1;
+}
+
+/* =====================================================
+   AUDIT REFINEMENTS — RESPONSIVE, ACCESSIBLE & STABLE
+===================================================== */
+
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+body.dark .menu-content {
+  background: rgba(20, 22, 18, 0.94);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f2f0e8;
+}
+
+body.dark .menu-content nav a {
+  color: #f2f0e8;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark .menu-header button {
+  color: #f2f0e8;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+body.dark .menu-content nav b {
+  color: #aaa;
+}
+
+body.dark .contact {
+  background: #151a13;
+}
+
+.project-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transform-style: preserve-3d;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.project-card:focus-visible {
+  outline-offset: 7px;
+}
+
+.project-info > div,
+.project-info > p,
+.intro-content > *,
+.skills-layout > *,
+.experience-content > * {
+  min-width: 0;
+}
+
+.project-info p,
+.intro-text p,
+.experience-content p {
+  overflow-wrap: anywhere;
+}
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 3px;
+  background: var(--green);
+  z-index: 100001;
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .scroll-progress {
+  left: auto;
+  right: 0;
+}
+
+.will-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.8,.2,1);
+}
+
+.will-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (max-width: 800px) {
+  .hero-title {
+    font-size: clamp(3.15rem, 10.5vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -2px;
+  }
+
+  html[dir="rtl"] .hero-title {
+    letter-spacing: 0;
+    line-height: 1.18;
+  }
+
+  .hero-highlight {
+    max-width: 100%;
+    padding: 3px 20px 9px;
+  }
+
+  .hero-bottom {
+    align-items: center;
+  }
+
+  .intro h2 {
+    font-size: clamp(2.25rem, 7.5vw, 3.1rem);
+    line-height: 1.25;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .work-heading h2 {
+    font-size: clamp(3.5rem, 12vw, 5rem);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .work-heading p {
+    margin-top: 18px;
+  }
+
+  .project-card {
+    height: clamp(270px, 62vw, 420px);
+  }
+
+  .project-info h3 {
+    font-size: clamp(1.6rem, 6vw, 2.5rem);
+  }
+
+  .skills h2 {
+    font-size: clamp(3.4rem, 10vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -2px;
+  }
+
+  .skill-item strong {
+    font-size: clamp(1.05rem, 4vw, 1.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .experience-content h2 {
+    font-size: clamp(3rem, 10vw, 5rem);
+    letter-spacing: -2px;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    flex-wrap: wrap;
+    line-height: 1.7;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    height: 68px;
+    padding-inline: 5vw;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .header-right {
+    gap: 7px;
+  }
+
+  .round-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero {
+    min-height: max(640px, 100svh);
+    padding: 112px 6vw 88px;
+  }
+
+  .hero-top {
+    margin-bottom: 28px;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 12.2vw, 3.7rem);
+    line-height: 1.08;
+  }
+
+  html[dir="rtl"] .hero-title {
+    font-size: clamp(2.65rem, 11.8vw, 3.6rem);
+    line-height: 1.25;
+  }
+
+  .hero-highlight {
+    padding-inline: 14px;
+    border-radius: 24px;
+  }
+
+  .hero-bottom {
+    margin-top: 34px;
+    gap: 16px;
+  }
+
+  .hero-bottom p {
+    font-size: 12px;
+    line-height: 1.85;
+  }
+
+  .circle-arrow {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    font-size: 19px;
+  }
+
+  .scroll-indicator {
+    bottom: 22px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .shape-one {
+    right: -18px;
+    top: 17%;
+    width: 68px;
+    height: 68px;
+  }
+
+  .shape-two {
+    left: -12px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .shape-three {
+    right: 15%;
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero-orb {
+    width: 280px;
+    height: 280px;
+    right: -20%;
+  }
+
+  .intro,
+  .work,
+  .skills,
+  .experience {
+    padding: 76px 6vw;
+  }
+
+  .intro-content,
+  .skills-layout,
+  .experience-content {
+    gap: 34px;
+    margin-top: 48px;
+  }
+
+  .intro h2 {
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+    line-height: 1.35;
+  }
+
+  .intro-text {
+    padding-top: 0;
+  }
+
+  .intro-text p,
+  .experience-content p {
+    font-size: 13px;
+  }
+
+  .stats-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat {
+    padding: 26px 6vw;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stat strong {
+    font-size: clamp(2.2rem, 10vw, 3.2rem);
+    letter-spacing: -2px;
+  }
+
+  .stat span {
+    font-size: 10px;
+  }
+
+  .work-heading {
+    margin-top: 42px;
+  }
+
+  .work-heading h2 {
+    font-size: clamp(3.4rem, 15vw, 4.5rem);
+  }
+
+  .project,
+  .project-two {
+    margin-top: 72px;
+  }
+
+  .project-card {
+    height: clamp(245px, 72vw, 330px);
+    border-radius: 20px;
+  }
+
+  .athir-browser {
+    width: 88%;
+    height: 82%;
+    left: 6%;
+    top: 9%;
+  }
+
+  .athir-site {
+    padding: 22px;
+  }
+
+  .athir-site h3 {
+    font-size: clamp(2.4rem, 11vw, 3.2rem);
+    margin-top: 32px;
+  }
+
+  .perfume {
+    width: 64px;
+    height: 112px;
+    right: 14%;
+  }
+
+  .perfume::before {
+    width: 30px;
+    height: 32px;
+    left: 17px;
+    top: -29px;
+  }
+
+  .athir-circle {
+    width: 54px;
+    height: 54px;
+    right: 8%;
+    top: 12%;
+  }
+
+  .leaders-text {
+    padding: 28px;
+  }
+
+  .leaders-text h3 {
+    font-size: clamp(3.4rem, 15vw, 4.5rem);
+    line-height: .95;
+    margin-top: 44px;
+  }
+
+  .leaders-shape {
+    width: 320px;
+    height: 320px;
+    right: -150px;
+    bottom: -150px;
+  }
+
+  .project-info {
+    padding-top: 22px;
+    gap: 10px;
+  }
+
+  .marquee-section {
+    padding: 28px 0;
+  }
+
+  .marquee-group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+
+  .marquee span {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .skill-item {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 19px 0;
+  }
+
+  .skill-item:hover {
+    padding-inline: 0;
+  }
+
+  .experience-content h3 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact {
+    min-height: auto;
+    padding: 88px 6vw;
+  }
+
+  .contact h2 {
+    font-size: clamp(2.8rem, 12vw, 4.1rem);
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-content > span {
+    margin-bottom: 25px;
+  }
+
+  .contact-links {
+    margin-top: 38px;
+  }
+
+  .contact-email {
+    font-size: clamp(13px, 4vw, 15px);
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    padding: 25px 6vw;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hire-popup {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-width: 360px;
+    margin-inline: auto;
+    padding: 18px;
+  }
+
+  .hire-popup strong {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header-right {
+    gap: 5px;
+  }
+
+  .round-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 11px;
+  }
+
+  .menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .hero-title {
+    font-size: 2.65rem;
+  }
+
+  html[dir="rtl"] .hero-title {
+    font-size: 2.45rem;
+  }
+
+  .hero-bottom {
+    align-items: flex-start;
+  }
+
+  .circle-arrow {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+  }
+
+  .project-card {
+    height: 235px;
+  }
+
+  .leaders-text {
+    padding: 22px;
+  }
+
+  .leaders-text h3 {
+    font-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .will-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .loader {
+    display: none;
+  }
+}
+
+html[dir="rtl"] .skills h2 em {
+  display: none;
+}
+
+/* Atheer project preview: keep the bottle and Arabic wordmark in separate zones. */
+.athir-site {
+  isolation: isolate;
+  display: block;
+}
+
+.athir-site h3 {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 7%;
+  inset-inline-start: auto;
+  top: 31%;
+  width: 48%;
+  margin: 0;
+  text-align: right;
+  line-height: 1.12;
+  overflow-wrap: normal;
+  word-break: keep-all;
+  font-size: clamp(2.6rem, 6.2vw, 5.8rem);
+}
+
+.athir-site small {
+  position: absolute;
+  z-index: 5;
+  top: 12%;
+  inset-inline-end: 8%;
+  inset-inline-start: auto;
+}
+
+.perfume {
+  z-index: 3;
+  inset-inline-start: 18%;
+  inset-inline-end: auto;
+  bottom: 8%;
+  width: clamp(58px, 12%, 112px);
+  height: clamp(112px, 46%, 184px);
+}
+
+.perfume::before {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.athir-circle {
+  z-index: 2;
+  inset-inline-start: 15%;
+  inset-inline-end: auto;
+  top: 13%;
+  width: clamp(54px, 8%, 78px);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+@media (max-width: 800px) {
+  .athir-site h3 {
+    top: 32%;
+    width: 48%;
+    font-size: clamp(2.45rem, 7vw, 3.4rem);
+  }
+
+  .perfume {
+    inset-inline-start: 19%;
+    width: clamp(56px, 13%, 82px);
+    height: clamp(108px, 48%, 142px);
+  }
+}
+
+@media (max-width: 480px) {
+  .athir-site h3 {
+    top: 34%;
+    inset-inline-end: 6%;
+    width: 50%;
+    font-size: clamp(2.05rem, 9vw, 2.8rem);
+    line-height: 1.15;
+  }
+
+  .athir-site small {
+    top: 10%;
+    inset-inline-end: 6%;
+    letter-spacing: 3px;
+    font-size: 0.68rem;
+  }
+
+  .perfume {
+    inset-inline-start: 17%;
+    bottom: 8%;
+    width: clamp(52px, 19%, 68px);
+    height: clamp(100px, 48%, 116px);
+  }
+
+  .perfume::before {
+    width: 30px;
+    height: 32px;
+    top: -29px;
+  }
+
+  .athir-circle {
+    inset-inline-start: 14%;
+    top: 12%;
+    width: 52px;
+  }
+}
+
+@media (max-width: 360px) {
+  .athir-site {
+    padding: 16px;
+  }
+
+  .athir-site h3 {
+    top: 36%;
+    width: 52%;
+    font-size: 2rem;
+  }
+
+  .perfume {
+    inset-inline-start: 15%;
+    width: 50px;
+    height: 96px;
+  }
+
+  .perfume::before {
+    width: 27px;
+    height: 28px;
+    top: -25px;
+  }
+
+  .athir-circle {
+    inset-inline-start: 12%;
+    width: 46px;
+  }
 }
