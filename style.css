@@ -2738,3 +2738,27 @@ html[dir="rtl"] .skills h2 em {
 .ofoq-lines{position:absolute;inset:0;opacity:.2;background:linear-gradient(115deg,transparent 48%,#d1b78c 49%,transparent 50%),linear-gradient(25deg,transparent 48%,#d1b78c 49%,transparent 50%);background-size:110px 110px}
 .ofoq-mark{position:relative;z-index:2;width:clamp(150px,22vw,300px);aspect-ratio:1;border:1px solid rgba(209,183,140,.55);border-radius:50%;display:grid;place-items:center;color:#d1b78c;font-size:clamp(80px,14vw,180px);font-weight:300}
 @media(max-width:700px){.project-extra .extra-visual{min-height:390px;padding:28px;align-items:flex-start}.extra-visual .visual-copy{gap:12px}.extra-visual .visual-copy small{font-size:8px;letter-spacing:1.5px}.extra-visual .visual-copy strong{font-size:clamp(64px,18vw,110px)}.visual-panel{position:absolute;width:58%;min-height:130px;padding:16px;bottom:28px;left:24px;gap:10px}.visual-orbit{width:75vw;height:75vw;top:25%;left:-15%}.bawarem-sun{width:190px;height:190px;right:8%;top:36%}.bawarem-shapes{width:55%;height:35%;right:6%}.ofoq-mark{position:absolute;left:28px;bottom:28px;width:130px}}
+
+
+/* LUQMA — AI RECIPE APPLICATION */
+.luqma-visual{position:relative;overflow:hidden;background:#172b25;color:#f5f0e5}
+.luqma-visual .visual-copy strong{color:#d6e1a8}
+.luqma-glow{position:absolute;width:420px;height:420px;border-radius:50%;right:8%;top:-32%;background:radial-gradient(circle,rgba(190,207,130,.25),transparent 68%);filter:blur(8px)}
+.luqma-interface{position:relative;z-index:2;width:min(38%,390px);min-height:245px;padding:20px;border:1px solid rgba(255,255,255,.18);border-radius:20px;background:rgba(247,244,233,.95);color:#24372d;box-shadow:0 28px 70px rgba(0,0,0,.28);transform:rotate(4deg)}
+.luqma-interface-top{display:flex;align-items:center;gap:5px;padding-bottom:18px;border-bottom:1px solid rgba(36,55,45,.12)}
+.luqma-interface-top i{width:6px;height:6px;border-radius:50%;background:#b8c58c}
+.luqma-interface-top span{margin-inline-start:auto;font-weight:700;font-size:13px}
+.luqma-interface-label{margin-top:20px;font-size:18px;font-weight:700}
+.luqma-ingredient-row{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.luqma-ingredient-row b{padding:7px 11px;border-radius:30px;background:#e8eddb;color:#526345;font-size:10px;font-weight:600}
+.luqma-recipe-preview{display:flex;align-items:center;gap:12px;margin-top:20px;padding:12px;border-radius:13px;background:#f0eee5}
+.luqma-recipe-preview>span{width:48px;height:48px;flex:none;border-radius:12px;background:radial-gradient(circle at 50% 48%,#d8a85e 0 22%,#9a633c 23% 28%,#71805b 29% 49%,#d8c49c 50% 70%,#ece2cb 71%)}
+.luqma-recipe-preview div{display:flex;flex-direction:column;gap:5px}
+.luqma-recipe-preview b{font-size:12px}
+.luqma-recipe-preview small{font-size:9px;color:#788071}
+@media(max-width:700px){
+  .luqma-interface{position:absolute;width:66%;min-height:190px;padding:14px;bottom:24px;left:22px;transform:rotate(3deg)}
+  .luqma-interface-label{margin-top:13px;font-size:15px}
+  .luqma-recipe-preview{margin-top:12px}
+  .luqma-recipe-preview>span{width:38px;height:38px}
+}
